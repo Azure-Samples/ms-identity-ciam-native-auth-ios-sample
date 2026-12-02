@@ -459,7 +459,7 @@
 			repositoryURL = "https://github.com/AzureAD/microsoft-authentication-library-for-objc";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.18.1;
+				minimumVersion = 2.19.2;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
