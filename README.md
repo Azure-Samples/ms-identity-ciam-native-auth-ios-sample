@@ -14,7 +14,7 @@ This SwiftUI application demonstrates sign-up, sign-in, sign-out, and self-servi
 
 The **Use V2 API** toggle is enabled by default. V2 uses server-driven authentication states; turning the toggle off selects the V1 per-step delegate APIs. Both share the same screens and configuration.
 
-Native Auth V2 APIs are available in the MSAL 2.18.1 release. Availability of individual flows depends on your tenant configuration and service support.
+Native Auth V2 APIs are available in the MSAL 2.19.2 release. Availability of individual flows depends on your tenant configuration and service support.
 
 The sample includes password and email one-time-code sign-in, sign-up with attribute collection, password reset, MFA and strong-auth registration states, browser/social sign-in, cached-session restoration, and sign-out. An optional protected-API call is available after sign-in. Authentication method selection and verification prompts appear when requested by the service.
 
