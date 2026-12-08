@@ -163,6 +163,7 @@ class SignInViewModel: NSObject, ObservableObject
                 challengeTypes: [.OOB, .password]
             )
             config.capabilities = [.mfaRequired, .registrationRequired]
+            config.sliceConfig = Configuration.sliceConfig
 
             nativeAuth = try MSALNativeAuthPublicClientApplication(nativeAuthConfiguration: config)
         }
@@ -269,6 +270,22 @@ class SignInViewModel: NSObject, ObservableObject
         if useV2Api
         {
             let parameters = MSALNativeAuthSignInParametersV2(username: email)
+            if Configuration.enableSignInCustomScope
+            {
+                parameters.scopes = [Configuration.customScope]
+            }
+            do
+            {
+                parameters.claimsRequest = try Configuration.authenticationContextClaimsRequest(
+                    enabled: Configuration.enableSignInAuthenticationContext
+                )
+            }
+            catch
+            {
+                isSigningIn = false
+                statusMessage = "Unable to configure authentication context: \(error.localizedDescription)"
+                return
+            }
             performRequest
             {
                 application.signInV2(parameters: parameters, delegate: self)
@@ -307,6 +324,22 @@ class SignInViewModel: NSObject, ObservableObject
         if useV2Api
         {
             let parameters = MSALNativeAuthResetPasswordParametersV2(username: email)
+            if Configuration.enableResetPasswordCustomScope
+            {
+                parameters.scopes = [Configuration.customScope]
+            }
+            do
+            {
+                parameters.claimsRequest = try Configuration.authenticationContextClaimsRequest(
+                    enabled: Configuration.enableResetPasswordAuthenticationContext
+                )
+            }
+            catch
+            {
+                isSigningIn = false
+                statusMessage = "Unable to configure authentication context: \(error.localizedDescription)"
+                return
+            }
             performRequest
             {
                 application.resetPasswordV2(parameters: parameters, delegate: self)
@@ -733,6 +766,7 @@ extension SignInViewModel
             redirectUri: nil,
             authority: authority
         )
+        config.sliceConfig = Configuration.sliceConfig
 
         let application = try MSALPublicClientApplication(configuration: config)
         webBrowserApp = application
@@ -802,6 +836,22 @@ extension SignInViewModel
         if useV2Api
         {
             let parameters = MSALNativeAuthSignUpParametersV2(username: email)
+            if Configuration.enableSignUpCustomScope
+            {
+                parameters.scopes = [Configuration.customScope]
+            }
+            do
+            {
+                parameters.claimsRequest = try Configuration.authenticationContextClaimsRequest(
+                    enabled: Configuration.enableSignUpAuthenticationContext
+                )
+            }
+            catch
+            {
+                isSigningIn = false
+                statusMessage = "Unable to configure authentication context: \(error.localizedDescription)"
+                return
+            }
             performRequest
             {
                 application.signUpV2(parameters: parameters, delegate: self)
@@ -814,6 +864,7 @@ extension SignInViewModel
             {
                 parameters.password = password
             }
+            
             performRequest
             {
                 application.signUp(parameters: parameters, delegate: self)
